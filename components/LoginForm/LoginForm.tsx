@@ -1,10 +1,12 @@
-import { ThemedView } from "@/components/themed-view";
 import React, { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { Alert, Button, StyleSheet, TextInput } from "react-native";
-import { login } from "../api/authService";
-import { initDb, saveSession } from "../api/db";
-import { LoginCredentials } from "../types/auth.types";
+
+// Imports corregidos usando el alias @/
+import { login } from "@/api/authService";
+import { initDb, saveSession } from "@/api/db"; // Quitamos la extensión .native, Metro se encarga
+import { ThemedView } from "@/components/themed-view";
+import { LoginCredentials } from "@/types/auth.types";
 
 export const LoginForm = () => {
   const { control, handleSubmit } = useForm<LoginCredentials>({

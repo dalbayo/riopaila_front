@@ -1,5 +1,5 @@
-import { ThemedView } from "@/components/themed-view";
-import { LoginForm } from "./components/LoginForm";
+import { LoginForm } from "@/components/LoginForm/LoginForm";
+import { ThemedView } from "@/components/themed-view"; // Si lo moviste a la raíz, esta ruta ya es correcta
 
 export default function LoginScreen() {
   return (

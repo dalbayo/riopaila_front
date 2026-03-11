@@ -17,7 +17,6 @@ export const login = async (
   await AsyncStorage.setItem("refreshToken", response1.data.refreshToken);
 
   // Puedes loguear la respuesta de la segunda petición si es necesario
-  console.log("Respuesta de API_URL2:", response2.data);
 
   return response1.data;
 };

@@ -3,9 +3,9 @@
     "name": "rioPailaPrueba01",
     "slug": "rioPailaPrueba01",
     "version": "1.0.0",
+    "scheme": "acme",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "riopailaprueba01",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
