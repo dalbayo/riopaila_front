@@ -1,54 +1,27 @@
-import React, { useEffect } from "react";
+import { login } from "@/api/authService";
+import { saveSession } from "@/api/db";
+import { ThemedView } from "@/components/themed-view";
+import { LoginCredentials } from "@/types/auth.types";
+import { useRouter } from "expo-router";
+import React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { Alert, Button, StyleSheet, TextInput } from "react-native";
 
-// Imports corregidos usando el alias @/
-import { login } from "@/api/authService";
-import { initDb, saveSession } from "@/api/db"; // Quitamos la extensión .native, Metro se encarga
-import { ThemedView } from "@/components/themed-view";
-import { LoginCredentials } from "@/types/auth.types";
-
 export const LoginForm = () => {
+  const router = useRouter();
   const { control, handleSubmit } = useForm<LoginCredentials>({
-    defaultValues: {
-      username: "",
-      password: "",
-    },
+    defaultValues: { username: "", password: "" },
   });
-
-  // Inicializamos la base de datos al montar el componente
-  useEffect(() => {
-    try {
-      initDb();
-    } catch (error) {
-      console.error("Error inicializando SQLite:", error);
-    }
-  }, []);
 
   const onSubmit = async (data: LoginCredentials) => {
     try {
-      // 1. Llamada a tu backend para autenticar
-      // El servicio debe retornar un objeto con accessToken y refreshToken
       const response = await login(data);
-
-      if (response && response.accessToken && response.refreshToken) {
-        // 2. Guardar la sesión en la base de datos SQLite local
-        saveSession(response.accessToken, response.refreshToken);
-
-        Alert.alert("Éxito", "Sesión iniciada correctamente");
-        // Aquí podrías navegar a la pantalla principal
-      } else {
-        throw new Error("Respuesta del servidor inválida");
+      if (response?.accessToken) {
+        await saveSession(response.accessToken, response.refreshToken);
+        router.replace("/(tabs)");
       }
-    } catch (e: any) {
-      // Manejo de errores basado en el estado HTTP o excepciones de red
-      const message =
-        e.response?.status === 403
-          ? "Credenciales incorrectas"
-          : "Error de conexión con el servidor";
-
-      Alert.alert("Error", `${message}`);
-      console.error("Error en login:", e);
+    } catch (e) {
+      Alert.alert("Error", "No se pudo iniciar sesión");
     }
   };
 

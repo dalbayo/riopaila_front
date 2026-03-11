@@ -2,7 +2,7 @@ const { getDefaultConfig } = require("expo/metro-config");
 
 const config = getDefaultConfig(__dirname);
 
-// Agregamos soporte para archivos .wasm en el resolvedor de Metro
-config.resolver.assetExts.push("wasm");
+// Reforzar que no se bloqueen extensiones necesarias
+config.resolver.assetExts.push("wasm", "db");
 
 module.exports = config;

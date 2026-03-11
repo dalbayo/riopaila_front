@@ -4,5 +4,9 @@ declare module "@/api/db" {
     accessToken: string,
     refreshToken: string,
   ) => Promise<void>;
-  // Agrega aquí otras funciones que exportes desde tus archivos db
+  export const getSession: () => Promise<{
+    accessToken: string;
+    refreshToken: string;
+  } | null>;
+  export const closeDb: () => Promise<void>;
 }
